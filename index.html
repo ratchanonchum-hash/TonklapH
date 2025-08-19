@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <title>ตรวจสอบค่าความเป็นกรด-ด่าง (pH)</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 50px;
+            background-color: #f0f8ff;
+            color: #333;
+        }
+        input[type="number"] {
+            padding: 10px;
+            font-size: 16px;
+            width: 200px;
+        }
+        button {
+            padding: 10px 15px;
+            font-size: 16px;
+            margin-left: 10px;
+            cursor: pointer;
+        }
+        #result {
+            margin-top: 20px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <h1>ตรวจสอบค่าพีเอชของน้ำ</h1>
+    <p>กรุณากรอกค่า pH:</p>
+    <input type="number" id="phInput" step="0.1" min="0" max="14">
+    <button onclick="checkPH()">ตรวจสอบ</button>
+
+    <div id="result"></div>
+
+    <script>
+        function checkPH() {
+            const ph = parseFloat(document.getElementById("phInput").value);
+            let message = "";
+
+            if (isNaN(ph)) {
+                message = "กรุณากรอกค่าพีเอชที่ถูกต้อง";
+            } else if (ph <= 4.0) {
+                message = "⚠️ pH 4.0 หรือต่ำกว่า = เป็นจุดอันตรายทำให้ปลาตายได้";
+            } else if (ph > 4.0 && ph <= 6.0) {
+                message = "⚠️ pH 4.0 - 6.0 = ปลาบางชนิดอาจไม่ตาย แต่ผลผลิตจะต่ำ (โตช้า สืบพันธุ์หยุด)";
+            } else if (ph > 6.0 && ph <= 9.0) {
+                message = "✅ pH 6.5 - 9.0 = ระดับที่เหมาะสมต่อการเพาะเลี้ยงสัตว์น้ำ";
+            } else if (ph > 9.0 && ph < 11.0) {
+                message = "⚠️ pH 9.0 - 11.0 = ไม่เหมาะสมต่อการดำรงชีวิตของสัตว์น้ำหากอยู่เป็นเวลานาน";
+            } else if (ph >= 11.0) {
+                message = "❌ pH 11 หรือมากกว่า = เป็นพิษต่อปลา คุณภาพน้ำไม่ดี";
+            } else {
+                message = "ค่า pH ไม่อยู่ในช่วงที่กำหนด";
+            }
+
+            document.getElementById("result").innerText = message;
+        }
+    </script>
+</body>
+</html>
